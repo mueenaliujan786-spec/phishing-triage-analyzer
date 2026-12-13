@@ -1,0 +1,126 @@
+
+### SAMPLE 1 (expected: Malicious) ###
+================================================================
+PHISHING TRIAGE REPORT
+================================================================
+From:     PayPal Security <security@paypa1-verify-support.com>
+Subject:  URGENT: Your account will be suspended within 24 hours
+----------------------------------------------------------------
+RED FLAG CHECKLIST
+----------------------------------------------------------------
+[FLAGGED] Sender display-name / domain mismatch
+                 -> Domain 'paypa1-verify-support.com' does not match expected organization domain(s) ['paypal.com']
+[FLAGGED] Urgency / fear / authority language
+                 -> Urgency/fear language found: ['urgent', 'immediately', 'suspended']
+[FLAGGED] Requests credentials or MFA/OTP code
+                 -> Email asks for login credentials or a security/MFA code
+[clear  ] Requests payment or banking details
+[FLAGGED] Shortened URL hides destination
+                 -> Shortened URL(s) found: ['http://bit.ly/pp-verify-now']
+[FLAGGED] Link points to raw IP address
+                 -> Link(s) resolve to raw IP addresses: ['http://192.168.44.10/login']
+[clear  ] Lookalike / typosquatted domain
+[FLAGGED] Dangerous attachment extension
+                 -> Dangerous attachment type(s): ['account_details.exe']
+[FLAGGED] Generic greeting (mass phishing)
+                 -> Generic greeting used: 'dear customer'
+[FLAGGED] Grammar/phrasing anomalies
+                 -> Awkward/non-native phrasing typical of templated phishing text
+[FLAGGED] Reply-To differs from From address
+                 -> Reply-To ('reply@totally-different-domain.ru') differs from From ('security@paypa1-verify-support.com')
+----------------------------------------------------------------
+Score: 16   |   Critical flags: 2
+VERDICT: Malicious
+ACTION:  Block & Escalate
+Why:     2 critical red flags triggered together (e.g. credential/payment request + dangerous element) — escalated regardless of point total.
+================================================================
+
+### SAMPLE 2 (expected: Suspicious) ###
+================================================================
+PHISHING TRIAGE REPORT
+================================================================
+From:     HR Department <hr@company-payroll-updates.com>
+Subject:  Action required: update your payroll details
+----------------------------------------------------------------
+RED FLAG CHECKLIST
+----------------------------------------------------------------
+[FLAGGED] Sender display-name / domain mismatch
+                 -> Domain 'company-payroll-updates.com' does not match expected organization domain(s) ['company.com']
+[FLAGGED] Urgency / fear / authority language
+                 -> Urgency/fear language found: ['action required']
+[clear  ] Requests credentials or MFA/OTP code
+[FLAGGED] Requests payment or banking details
+                 -> Email references payment, wire transfer, or financial details
+[clear  ] Shortened URL hides destination
+[clear  ] Link points to raw IP address
+[FLAGGED] Lookalike / typosquatted domain
+                 -> Link(s) resemble typosquatted/lookalike domains: ['http://payroll-update-secure.com/form']
+[clear  ] Dangerous attachment extension
+[clear  ] Generic greeting (mass phishing)
+[clear  ] Grammar/phrasing anomalies
+[clear  ] Reply-To differs from From address
+----------------------------------------------------------------
+Score: 8   |   Critical flags: 1
+VERDICT: Suspicious
+ACTION:  Warn User
+Why:     Score 8 meets/exceeds suspicious threshold (3) but is below malicious threshold.
+================================================================
+
+### SAMPLE 3 (expected: Safe) ###
+================================================================
+PHISHING TRIAGE REPORT
+================================================================
+From:     Priya Sharma <priya.sharma@company.com>
+Subject:  Notes from today's planning meeting
+----------------------------------------------------------------
+RED FLAG CHECKLIST
+----------------------------------------------------------------
+[clear  ] Sender display-name / domain mismatch
+[clear  ] Urgency / fear / authority language
+[clear  ] Requests credentials or MFA/OTP code
+[clear  ] Requests payment or banking details
+[clear  ] Shortened URL hides destination
+[clear  ] Link points to raw IP address
+[clear  ] Lookalike / typosquatted domain
+[clear  ] Dangerous attachment extension
+[clear  ] Generic greeting (mass phishing)
+[clear  ] Grammar/phrasing anomalies
+[clear  ] Reply-To differs from From address
+----------------------------------------------------------------
+Score: 0   |   Critical flags: 0
+VERDICT: Safe
+ACTION:  Close
+Why:     Score 0 is below suspicious threshold (3); no critical flags triggered.
+================================================================
+
+### SAMPLE 4 - MY TEST EMAIL ###
+================================================================
+PHISHING TRIAGE REPORT
+================================================================
+From:     Netflix Billing <billing@netflix-account-verify.com>
+Subject:  Your payment failed - update now
+----------------------------------------------------------------
+RED FLAG CHECKLIST
+----------------------------------------------------------------
+[FLAGGED] Sender display-name / domain mismatch
+                 -> Domain 'netflix-account-verify.com' does not match expected organization domain(s) ['netflix.com']
+[FLAGGED] Urgency / fear / authority language
+                 -> Urgency/fear language found: ['immediately']
+[clear  ] Requests credentials or MFA/OTP code
+[FLAGGED] Requests payment or banking details
+                 -> Email references payment, wire transfer, or financial details
+[FLAGGED] Shortened URL hides destination
+                 -> Shortened URL(s) found: ['http://bit.ly/netflix-update']
+[clear  ] Link points to raw IP address
+[clear  ] Lookalike / typosquatted domain
+[clear  ] Dangerous attachment extension
+[FLAGGED] Generic greeting (mass phishing)
+                 -> Generic greeting used: 'dear customer'
+[clear  ] Grammar/phrasing anomalies
+[clear  ] Reply-To differs from From address
+----------------------------------------------------------------
+Score: 8   |   Critical flags: 1
+VERDICT: Suspicious
+ACTION:  Warn User
+Why:     Score 8 meets/exceeds suspicious threshold (3) but is below malicious threshold.
+================================================================
